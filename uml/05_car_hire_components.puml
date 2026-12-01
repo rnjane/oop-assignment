@@ -1,0 +1,77 @@
+@startuml
+!pragma layout smetana
+skinparam dpi 300
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 15
+skinparam ArrowColor #34495E
+skinparam LineColor #34495E
+skinparam BackgroundColor white
+skinparam ClassBackgroundColor #EFF6FA
+skinparam ClassBorderColor #34495E
+skinparam ComponentBackgroundColor #EFF6FA
+skinparam ComponentBorderColor #34495E
+skinparam NodeBackgroundColor #F5F8FA
+skinparam UsecaseBackgroundColor #EFF6FA
+skinparam UsecaseBorderColor #34495E
+skinparam StateBackgroundColor #EFF6FA
+skinparam NoteBackgroundColor #FFF8DF
+skinparam NoteBorderColor #A38D51
+skinparam classAttributeIconSize 0
+hide circle
+allowmixing
+left to right direction
+component "Web UI" as UI
+component "Identity and Access" as Auth
+component "Booking Management" as Booking
+component "Fleet Management" as Fleet
+component "Payment Adapter" as Payment
+component "Rental and Return" as Rental
+component "Persistence Adapter" as Persistence
+interface IAccess {
+  +authenticate(credentials) : Session
+  +authorize(session, action) : Boolean
+}
+interface IBooking {
+  +quote(vehicleId, period) : Quote
+  +reserve(customerId, vehicleId, period) : Booking
+  +confirm(bookingId, paymentRef) : Booking
+  +get(bookingId) : Booking
+}
+interface IFleet {
+  +findAvailable(period, category) : VehicleList
+  +checkAvailability(vehicleId, period) : Boolean
+}
+interface IPayment {
+  +requestPayment(bookingId, amount) : PaymentResult
+}
+interface IRental {
+  +checkOut(bookingId, inspection) : Rental
+  +checkIn(rentalId, inspection) : Rental
+}
+interface IRepository {
+  +find(criteria) : EntityList
+  +save(entity) : void
+}
+Auth ..|> IAccess
+Booking ..|> IBooking
+Fleet ..|> IFleet
+Payment ..|> IPayment
+Rental ..|> IRental
+Persistence ..|> IRepository
+UI ..> IAccess : requires
+UI ..> IBooking : requires
+UI ..> IFleet : requires
+UI ..> IRental : requires
+Booking ..> IAccess : requires
+Booking ..> IFleet : requires
+Booking ..> IPayment : requires
+Booking ..> IRepository : requires
+Fleet ..> IRepository : requires
+Rental ..> IBooking : requires
+Rental ..> IRepository : requires
+note bottom of Booking
+  Reserve atomically: reject overlapping active bookings.
+  Confirm only after a successful payment reference.
+end note
+@enduml

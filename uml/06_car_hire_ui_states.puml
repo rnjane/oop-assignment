@@ -1,0 +1,44 @@
+@startuml
+!pragma layout smetana
+skinparam dpi 300
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 15
+skinparam ArrowColor #34495E
+skinparam LineColor #34495E
+skinparam BackgroundColor white
+skinparam ClassBackgroundColor #EFF6FA
+skinparam ClassBorderColor #34495E
+skinparam ComponentBackgroundColor #EFF6FA
+skinparam ComponentBorderColor #34495E
+skinparam NodeBackgroundColor #F5F8FA
+skinparam UsecaseBackgroundColor #EFF6FA
+skinparam UsecaseBorderColor #34495E
+skinparam StateBackgroundColor #EFF6FA
+skinparam NoteBackgroundColor #FFF8DF
+skinparam NoteBorderColor #A38D51
+skinparam classAttributeIconSize 0
+hide circle
+hide empty description
+state "Search screen" as Search
+state "Results screen" as Results
+state "Booking review" as Review
+state "Payment screen" as Payment
+state "Confirmation screen" as Confirm
+[*] --> Search
+Search --> Search : search [invalid period] / show field errors
+Search --> Results : search [valid period] / load available cars
+Results --> Search : changeSearch
+Results --> Review : selectCar [car available] / calculate quote
+Review --> Results : back
+Review --> Results : continue [car no longer available] / refresh availability
+Review --> Payment : continue [details valid and car held] / create pending booking
+Payment --> Payment : pay [failed or cancelled] / show retry option
+Payment --> Confirm : paymentVerified [successful] / confirm booking
+Payment --> Results : holdExpired / release pending booking
+Confirm --> [*] : finish
+note bottom of Payment
+  The server verifies payment results.
+  Repeated callbacks use the same idempotency key.
+end note
+@enduml

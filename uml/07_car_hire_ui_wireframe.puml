@@ -1,0 +1,53 @@
+@startsalt
+!pragma layout smetana
+skinparam dpi 300
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 15
+skinparam ArrowColor #34495E
+skinparam LineColor #34495E
+skinparam BackgroundColor white
+skinparam ClassBackgroundColor #EFF6FA
+skinparam ClassBorderColor #34495E
+skinparam ComponentBackgroundColor #EFF6FA
+skinparam ComponentBorderColor #34495E
+skinparam NodeBackgroundColor #F5F8FA
+skinparam UsecaseBackgroundColor #EFF6FA
+skinparam UsecaseBorderColor #34495E
+skinparam StateBackgroundColor #EFF6FA
+skinparam NoteBackgroundColor #FFF8DF
+skinparam NoteBorderColor #A38D51
+skinparam classAttributeIconSize 0
+{
+{+ CAR HIRE | Search | My bookings | Help | Signed in: Customer }
+{# <b>Find an available car | <b>Booking details }
+{
+{
+Pickup location | ^Nairobi office^
+Pickup date | "04 Dec 2026 "
+Pickup time | "09:00 "
+Return date | "06 Dec 2026 "
+Return time | "09:00 "
+Car category | ^Economy^
+[Search available cars]
+<color:gray>Return must be after pickup.</color>
+}
+|
+{
+<b>Selected car: KDA 123A
+Economy / Automatic / 5 seats
+Daily rate | KES 4,000
+Hire duration | 2 days
+Estimated hire charge | <b>KES 8,000
+Deposit | KES 5,000 refundable
+<color:gray>Deposit is shown separately.</color>
+[Back to results] | [Continue to payment]
+}
+}
+{# <b>Available car | <b>Rate per day | <b>Action
+KDA 123A - Economy | KES 4,000 | [Select]
+KDB 456B - Compact | KES 5,500 | [Select]
+}
+<color:gray>Illustrative prototype data; rates and deposit are design assumptions.</color>
+}
+@endsalt

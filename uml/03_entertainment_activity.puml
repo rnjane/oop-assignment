@@ -1,0 +1,65 @@
+@startuml
+!pragma layout smetana
+skinparam dpi 300
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 15
+skinparam ArrowColor #34495E
+skinparam LineColor #34495E
+skinparam BackgroundColor white
+skinparam ClassBackgroundColor #EFF6FA
+skinparam ClassBorderColor #34495E
+skinparam ComponentBackgroundColor #EFF6FA
+skinparam ComponentBorderColor #34495E
+skinparam NodeBackgroundColor #F5F8FA
+skinparam UsecaseBackgroundColor #EFF6FA
+skinparam UsecaseBorderColor #34495E
+skinparam StateBackgroundColor #EFF6FA
+skinparam NoteBackgroundColor #FFF8DF
+skinparam NoteBorderColor #A38D51
+skinparam classAttributeIconSize 0
+hide circle
+skinparam defaultFontSize 16
+skinparam conditionStyle InsideDiamond
+|Customer|
+start
+:Request product;
+|Sales staff|
+:Check customer database;
+if (Registered?) then ([yes])
+else ([no])
+  :Register customer;
+endif
+repeat
+  :Review catalogue together\nChoose closest match;
+  |Stock staff|
+  :Check availability;
+  if (Available?) then ([yes])
+    |Customer|
+    :Review product;
+    if (Satisfied?) then ([yes])
+      |Sales staff|
+      :Record accepted choice;
+    else ([no])
+      |Sales staff|
+      :Discuss another product;
+    endif
+  else ([no])
+    |Sales staff|
+    :Suggest a different product;
+  endif
+repeat while (Accepted?) is ([no]) not ([yes])
+:Issue invoice;
+|Customer|
+:Make payment;
+|Sales staff|
+:Record payment\nIssue receipt;
+:Issue product;
+|Customer|
+:Use and return product;
+|Stock staff|
+:Receive return;
+:Restock correct shelf;
+:Update system stock;
+stop
+@enduml

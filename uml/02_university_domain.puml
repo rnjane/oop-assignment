@@ -1,0 +1,62 @@
+@startuml
+!pragma layout smetana
+skinparam dpi 300
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 15
+skinparam ArrowColor #34495E
+skinparam LineColor #34495E
+skinparam BackgroundColor white
+skinparam ClassBackgroundColor #EFF6FA
+skinparam ClassBorderColor #34495E
+skinparam ComponentBackgroundColor #EFF6FA
+skinparam ComponentBorderColor #34495E
+skinparam NodeBackgroundColor #F5F8FA
+skinparam UsecaseBackgroundColor #EFF6FA
+skinparam UsecaseBorderColor #34495E
+skinparam StateBackgroundColor #EFF6FA
+skinparam NoteBackgroundColor #FFF8DF
+skinparam NoteBorderColor #A38D51
+skinparam classAttributeIconSize 0
+hide circle
+top to bottom direction
+hide empty methods
+abstract class Person {
+  name : String
+  title : String
+  dateOfBirth : Date
+}
+class MasterStudent
+class Professor
+class ResearchAssistant
+abstract class Course {
+  courseCode : String
+  courseTitle : String
+}
+class LectureCourse
+class LabCourse
+class ResearchDepartment {
+  departmentName : String
+}
+Person <|-- MasterStudent
+Person <|-- Professor
+Person <|-- ResearchAssistant
+Course <|-- LectureCourse
+Course <|-- LabCourse
+MasterStudent "0..*" -- "1..*" Course : takes
+ResearchDepartment "1" -- "0..*" Course : holds
+ResearchDepartment "1" -- "1..*" Professor : has
+ResearchDepartment "1" -- "0..30" ResearchAssistant : has
+note top of Person
+  Person generalization set: {overlapping, incomplete}
+  Academic roles may overlap; other person roles may exist.
+end note
+note bottom of Course
+  Course generalization set: {complete, disjoint}
+  Each course is either a LectureCourse or a LabCourse.
+end note
+note bottom of ResearchDepartment
+  ResearchDepartment denotes the university department.
+  Single-department staff affiliation is an assumption.
+end note
+@enduml
